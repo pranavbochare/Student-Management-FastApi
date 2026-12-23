@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+    <div id="session" hidden>
+      <span id="who"></span>
+      <button id="logout" class="secondary">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" class="card narrow" hidden>
+      <h2>Log in</h2>
+      <form id="login-form">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="students-view" class="card" hidden>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or ID" aria-label="Search by name or ID">
+        <button id="add">+ Add student</button>
+      </div>
+      <p id="count" class="muted"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Registered</th><th>Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="form-dialog">
+    <form id="student-form" novalidate>
+      <h2 id="form-title">Add student</h2>
+      <label>Name <input name="name" maxlength="100"><small data-error="name"></small></label>
+      <label>Email <input name="email" type="email"><small data-error="email"></small></label>
+      <label>Phone <input name="phone" type="tel"><small data-error="phone"></small></label>
+      <label>Course <select name="course"></select><small data-error="course"></small></label>
+      <label>Registration date <input name="registration_date" type="date"><small data-error="registration_date"></small></label>
+      <p class="form-error" id="student-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="secondary" data-close>Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog">
+    <h2>Student details</h2>
+    <dl id="details"></dl>
+    <div class="actions"><button class="secondary" data-close>Close</button></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+newman
+
+Student Management System
+
+→ Login as admin
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 428B, 43ms]
+  ✓  status is 200
+
+→ Login as viewer
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 429B, 30ms]
+  ✓  status is 200
+
+→ Add student
+  POST http://127.0.0.1:8000/api/students [201 Created, 394B, 8ms]
+  ✓  status is 201
+
+→ View all students
+  GET http://127.0.0.1:8000/api/students [200 OK, 830B, 4ms]
+  ✓  status is 200
+
+→ View one student
+  GET http://127.0.0.1:8000/api/students/5 [200 OK, 389B, 2ms]
+  ✓  status is 200
+
+→ Search by name
+  GET http://127.0.0.1:8000/api/students?search=postman [200 OK, 391B, 3ms]
+  ✓  status is 200
+
+→ Search by ID
+  GET http://127.0.0.1:8000/api/students?search=5 [200 OK, 391B, 3ms]
+  ✓  status is 200
+
+→ Update student
+  PUT http://127.0.0.1:8000/api/students/5 [200 OK, 389B, 5ms]
+  ✓  status is 200
+
+→ Duplicate email is refused
+  POST http://127.0.0.1:8000/api/students [409 Conflict, 391B, 4ms]
+  ✓  status is 409
+
+→ Missing fields are refused
+  POST http://127.0.0.1:8000/api/students [422 Unprocessable Content, 599B, 3ms]
+  ✓  status is 422
+
+→ Invalid phone is refused
+  POST http://127.0.0.1:8000/api/students [422 Unprocessable Content, 440B, 2ms]
+  ✓  status is 422
+
+→ No token is refused
+  GET http://127.0.0.1:8000/api/students [401 Unauthorized, 328B, 2ms]
+  ✓  status is 401
+
+→ Viewer cannot delete
+  DELETE http://127.0.0.1:8000/api/students/5 [403 Forbidden, 329B, 1ms]
+  ✓  status is 403
+
+→ Delete student
+  DELETE http://127.0.0.1:8000/api/students/5 [204 No Content, 190B, 3ms]
+  ✓  status is 204
+
+→ Deleted student is gone
+  GET http://127.0.0.1:8000/api/students/5 [404 Not Found, 317B, 2ms]
+  ✓  status is 404
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               15 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               15 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               15 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 287ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 2.69kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 7ms [min: 1ms, max: 43ms, s.d.: 11ms] │
+└──────────────────────────────────────────────────────────────┘
