@@ -25,6 +25,7 @@ erDiagram
         text role
     }
 ```
+![alt text](<Student Management ER Diagram.png>)
 
 `users` holds login accounts and is not related to the student records.
 

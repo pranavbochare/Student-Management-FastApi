@@ -16,6 +16,7 @@ flowchart TD
     M -- response --> F
     F -- "updated screen" --> U
 ```
+![alt text](<Student Management API Architecture.png>)
 
 ## Request flow: adding a student
 
